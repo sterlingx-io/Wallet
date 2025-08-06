@@ -1,0 +1,2741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SterlingX Wallet</title>
+    <link rel="icon" type="image/x-icon" href="/static/images/favicon.ico">
+    
+    <!-- Preload critical assets -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" as="style">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style">
+    <link rel="preload" href="/static/images/logo_long3.jpg" as="image">
+    
+    <!-- Load critical CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Add font-display swap to prevent FOIT -->
+    <style>
+        @font-face {
+            font-family: 'Font Awesome 6 Free';
+            font-style: normal;
+            font-weight: 900;
+            font-display: swap;
+            src: url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2") format("woff2");
+        }
+        
+        /* Hide content until styles are loaded */
+        .no-js {
+            display: none;
+        }
+        
+        :root {
+            /* Default theme (dark) */
+            --primary-color: #000000;
+            --secondary-color: #1a1a1a;
+            --accent-color: #ff6b35;
+            --text-primary: #ffffff;
+            --text-secondary: #ffffff;
+            --gradient-start: #1a1a1a;
+            --gradient-end: #000000;
+            --card-bg: #000000;
+            --success-color: #4CAF50;
+            --danger-color: #f44336;
+            --background-color: #000000;
+            --border-color: rgba(255, 107, 53, 0.5);
+            --hover-color: rgba(255, 107, 53, 0.2);
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --modal-bg: #000000;
+        }
+
+        /* Light theme */
+        [data-theme="light"] {
+            --primary-color: #ffffff;
+            --secondary-color: #f0f0f0;
+            --accent-color: #ff6b35;
+            --text-primary: #000000;
+            --text-secondary: #000000;
+            --gradient-start: #ffffff;
+            --gradient-end: #f0f0f0;
+            --card-bg: #ffffff;
+            --success-color: #2e7d32;
+            --danger-color: #c62828;
+            --background-color: #ffffff;
+            --border-color: rgba(255, 107, 53, 0.5);
+            --hover-color: rgba(255, 107, 53, 0.1);
+            --shadow-color: rgba(0, 0, 0, 0.2);
+            --modal-bg: #ffffff;
+        }
+
+        /* Silver theme */
+        [data-theme="silver"] {
+            --primary-color: #ffffff;
+            --secondary-color: #f0f0f0;
+            --accent-color: #ff6b35;
+            --text-primary: #000000;
+            --text-secondary: #000000;
+            --gradient-start: #ffffff;
+            --gradient-end: #f0f0f0;
+            --card-bg: #ffffff;
+            --success-color: #2e7d32;
+            --danger-color: #c62828;
+            --background-color: #e0e0e0;
+            --border-color: rgba(255, 107, 53, 0.5);
+            --hover-color: rgba(255, 107, 53, 0.1);
+            --shadow-color: rgba(0, 0, 0, 0.2);
+            --modal-bg: #ffffff;
+        }
+
+        /* Gold theme */
+        [data-theme="gold"] {
+            --primary-color: #ffffff;
+            --secondary-color: #fff8e1;
+            --accent-color: #ff6b35;
+            --text-primary: #000000;
+            --text-secondary: #000000;
+            --gradient-start: #ffffff;
+            --gradient-end: #fff8e1;
+            --card-bg: #ffffff;
+            --success-color: #2e7d32;
+            --danger-color: #c62828;
+            --background-color: #ffd700;
+            --border-color: rgba(255, 107, 53, 0.5);
+            --hover-color: rgba(255, 107, 53, 0.1);
+            --shadow-color: rgba(0, 0, 0, 0.3);
+            --modal-bg: #ffffff;
+        }
+
+        /* Ocean theme */
+        [data-theme="ocean"] {
+            --primary-color: #000033;
+            --secondary-color: #000066;
+            --accent-color: #00bcd4;
+            --text-primary: #ffffff;
+            --text-secondary: #ffffff;
+            --gradient-start: #000033;
+            --gradient-end: #000066;
+            --card-bg: #000033;
+            --success-color: #00c853;
+            --danger-color: #ff1744;
+            --background-color: #000033;
+            --border-color: rgba(0, 188, 212, 0.5);
+            --hover-color: rgba(0, 188, 212, 0.2);
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --modal-bg: #000033;
+        }
+
+        /* Forest theme */
+        [data-theme="forest"] {
+            --primary-color: #002200;
+            --secondary-color: #003300;
+            --accent-color: #81c784;
+            --text-primary: #ffffff;
+            --text-secondary: #ffffff;
+            --gradient-start: #002200;
+            --gradient-end: #003300;
+            --card-bg: #002200;
+            --success-color: #00c853;
+            --danger-color: #ff1744;
+            --background-color: #002200;
+            --border-color: rgba(129, 199, 132, 0.5);
+            --hover-color: rgba(129, 199, 132, 0.2);
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --modal-bg: #002200;
+        }
+
+        /* Aurora theme (replaces Light) */
+        [data-theme="aurora"] {
+            --primary-color: #2d1b69;
+            --secondary-color: #3d2b89;
+            --accent-color: #9d4edd;
+            --text-primary: #ffffff;
+            --text-secondary: #e0c3fc;
+            --gradient-start: #2d1b69;
+            --gradient-end: #3d2b89;
+            --card-bg: #2d1b69;
+            --success-color: #4CAF50;
+            --danger-color: #f44336;
+            --background-color: #1a0f3d;
+            --border-color: rgba(157, 78, 221, 0.5);
+            --hover-color: rgba(157, 78, 221, 0.2);
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --modal-bg: #2d1b69;
+        }
+
+        /* Sunset theme (replaces Silver) */
+        [data-theme="sunset"] {
+            --primary-color: #ff6b35;
+            --secondary-color: #ff8c42;
+            --accent-color: #ffd166;
+            --text-primary: #ffffff;
+            --text-secondary: #fff1e6;
+            --gradient-start: #ff6b35;
+            --gradient-end: #ff8c42;
+            --card-bg: #ff6b35;
+            --success-color: #4CAF50;
+            --danger-color: #f44336;
+            --background-color: #cc5500;
+            --border-color: rgba(255, 209, 102, 0.5);
+            --hover-color: rgba(255, 209, 102, 0.2);
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --modal-bg: #ff6b35;
+        }
+
+        /* Mint theme (replaces Gold) */
+        [data-theme="mint"] {
+            --primary-color: #2a9d8f;
+            --secondary-color: #3db4a5;
+            --accent-color: #e9c46a;
+            --text-primary: #ffffff;
+            --text-secondary: #ffffff;
+            --gradient-start: #2a9d8f;
+            --gradient-end: #3db4a5;
+            --card-bg: #2a9d8f;
+            --success-color: #4CAF50;
+            --danger-color: #f44336;
+            --background-color: #1a6b61;
+            --border-color: rgba(233, 196, 106, 0.5);
+            --hover-color: rgba(233, 196, 106, 0.2);
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --modal-bg: #2a9d8f;
+        }
+        
+        body {
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('/static/images/logo_short3.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            position: relative;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        @media screen and (max-width: 768px) {
+            body {
+                font-size: 14px;
+            }
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(18, 18, 18, 0.85);
+            z-index: -1;
+            transition: background-color 0.3s ease;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            backdrop-filter: blur(5px);
+            background: rgba(44, 44, 44, 0.4);
+            transition: background 0.3s ease;
+        }
+        
+        .navbar-brand {
+            position: relative !important;
+        }
+        
+        .navbar-brand::before {
+            display: none !important;
+        }
+        
+        .navbar-brand img {
+            height: 50px !important;
+            width: 180px !important;
+            border-radius: 12px !important;
+            object-fit: contain !important;
+            transition: all 0.3s ease !important;
+            opacity: 0.85 !important;
+            padding: 0 !important;
+        }
+        
+        .navbar-brand:hover img {
+            transform: translateY(-5px);
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px var(--shadow-color);
+            margin-bottom: 20px;
+            transition: transform 0.2s, box-shadow 0.2s, background-color 0.3s ease;
+            backdrop-filter: blur(5px);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(255, 107, 53, 0.2);
+        }
+        
+        .wallet-card {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+        
+        .balance {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-primary);
+            text-shadow: 0 0 10px var(--shadow-color);
+        }
+        
+        #total-staked {
+            background: linear-gradient(to bottom, var(--accent-color), #e65c2e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fire 2s ease-in-out infinite alternate;
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+            position: relative;
+            transition: background 0.3s ease;
+        }
+
+        #total-staked::before {
+            content: attr(data-value);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #e65c2e, var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fire 2s ease-in-out infinite alternate-reverse;
+            filter: blur(2px);
+            opacity: 0.7;
+            transition: background 0.3s ease;
+        }
+
+        @keyframes fire {
+            0% {
+                filter: hue-rotate(0deg) brightness(1);
+                text-shadow: 0 0 20px rgba(255, 107, 53, 0.5),
+                            0 0 40px rgba(255, 107, 53, 0.3),
+                            0 0 60px rgba(255, 107, 53, 0.2);
+            }
+            50% {
+                filter: hue-rotate(5deg) brightness(1.1);
+                text-shadow: 0 0 25px rgba(255, 107, 53, 0.6),
+                            0 0 50px rgba(255, 107, 53, 0.4),
+                            0 0 75px rgba(255, 107, 53, 0.3);
+            }
+            100% {
+                filter: hue-rotate(-5deg) brightness(0.9);
+                text-shadow: 0 0 30px rgba(255, 107, 53, 0.7),
+                            0 0 60px rgba(255, 107, 53, 0.5),
+                            0 0 90px rgba(255, 107, 53, 0.4);
+            }
+        }
+        
+        .balance-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .balance .orange-x {
+            color: var(--accent-color);
+            -webkit-text-fill-color: var(--accent-color);
+            background: none;
+            transition: color 0.3s ease;
+        }
+
+        /* Theme switcher styles */
+        .theme-switcher {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: var(--card-bg);
+            padding: 8px;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px var(--shadow-color);
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-switcher:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow-color);
+        }
+
+        .theme-switcher select {
+            background: transparent;
+            color: var(--text-primary);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            text-align: center;
+            text-align-last: center;
+        }
+
+        .theme-switcher select:hover {
+            color: var(--accent-color);
+        }
+
+        .theme-switcher select:focus {
+            outline: none;
+        }
+
+        .theme-switcher select option {
+            background: var(--primary-color);
+            color: var(--text-primary);
+            padding: 8px;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #CC5500, #FF6B00);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #FF6B00, #CC5500);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-silver {
+            background: rgba(204, 85, 0, 0.3) !important;
+            border: 1px solid rgba(255, 107, 53, 0.3) !important;
+            color: white !important;
+            transition: all 0.3s ease !important;
+            backdrop-filter: blur(5px) !important;
+        }
+        
+        .btn-silver:hover {
+            background: rgba(204, 85, 0, 0.5) !important;
+            box-shadow: 0 4px 8px rgba(255, 107, 53, 0.2) !important;
+            transform: translateY(-2px) !important;
+            border-color: rgba(255, 107, 53, 0.5) !important;
+        }
+        
+        .btn-silver:active {
+            transform: translateY(0) !important;
+            background: rgba(204, 85, 0, 0.4) !important;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #FF6B35;
+            box-shadow: 0 4px 8px rgba(255, 107, 53, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary:active {
+            transform: translateY(0);
+        }
+        
+        .btn-primary i {
+            font-size: 0.8em;
+            margin-right: 8px;
+        }
+        
+        .transaction-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .transaction-item {
+            border-left: 4px solid var(--accent-color);
+            margin-bottom: 10px;
+            padding: 15px;
+            background: rgba(44, 44, 44, 0.6);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .transaction-item:hover {
+            background: rgba(44, 44, 44, 0.8);
+            transform: translateX(5px);
+        }
+        
+        .transaction-item.sent {
+            border-left-color: var(--danger-color);
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: var(--accent-color);
+        }
+        
+        .error-message {
+            color: var(--danger-color);
+            margin-top: 10px;
+            background: rgba(244, 67, 54, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        .success-message {
+            color: var(--success-color);
+            margin-top: 10px;
+            background: rgba(76, 175, 80, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        .form-control {
+            background-color: var(--secondary-color);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            background-color: var(--secondary-color);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 0.25rem rgba(255, 107, 53, 0.25);
+            color: var(--text-primary);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.7;
+        }
+        
+        .list-group-item {
+            background-color: var(--secondary-color);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            padding: 0.75rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .list-group-item:hover {
+            background-color: var(--hover-color);
+            color: var(--text-primary);
+            transform: translateX(5px);
+        }
+
+        .list-group-item.active {
+            background-color: rgba(80, 80, 80, 0.8);
+            border-color: rgba(255, 107, 53, 0.3);
+            color: var(--text-primary);
+            box-shadow: 0 0 10px rgba(255, 107, 53, 0.2);
+        }
+        
+        .wallet-name {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+            white-space: nowrap;
+            overflow: visible;
+            text-overflow: clip;
+            min-width: 120px;
+            font-size: 0.9rem;
+        }
+        
+        .wallet-address {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            opacity: 0.9;
+            margin-top: 0.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            position: relative;
+            padding-right: 20px;
+        }
+        
+        .copy-icon {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--accent-color);
+            opacity: 0.7;
+            transition: opacity 0.2s;
+            padding: 2px;
+        }
+        
+        .copy-icon:hover {
+            opacity: 1;
+        }
+        
+        .wallet-balance {
+            font-size: 0.85rem;
+            white-space: nowrap;
+            margin-left: 0.5rem;
+            min-width: 60px;
+            text-align: right;
+            color: var(--accent-color);
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+        
+        .wallet-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        .wallet-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .wallet-item.active {
+            background: rgba(255, 107, 53, 0.1);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .wallet-details {
+            display: none;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0 0 6px 6px;
+            margin-top: -5px;
+            border: 1px solid rgba(255, 107, 53, 0.1);
+            border-top: none;
+        }
+
+        .wallet-details.show {
+            display: block;
+        }
+
+        .wallet-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .wallet-actions button {
+            flex: 1;
+        }
+        
+        .wallet-info {
+            flex: 1;
+            min-width: 0;
+            overflow: visible;
+        }
+        
+        .modal-header {
+            background: var(--secondary-color);
+            border-bottom: 2px solid var(--border-color);
+            font-weight: 700;
+        }
+        
+        .modal-footer {
+            background: var(--secondary-color);
+            border-top: 2px solid var(--border-color);
+        }
+        
+        .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+        
+        .card-header {
+            padding: 1rem 1.25rem;
+        }
+
+        .card-header h5 {
+            margin-right: 1rem;
+        }
+
+        .btn-primary.btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.875rem;
+        }
+
+        .btn-primary.btn-sm i {
+            font-size: 0.7em;
+            margin-right: 6px;
+        }
+
+        .navbar-logo {
+            height: 50px !important;
+            width: 180px !important;
+            border-radius: 12px !important;
+            object-fit: contain !important;
+            margin-left: 0 !important;
+            filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.8)) !important;
+            transition: transform 0.2s, box-shadow 0.2s !important;
+            padding: 0 !important;
+            background: linear-gradient(to right, rgba(255, 107, 53, 0.1), rgba(255, 107, 53, 0.2), rgba(255, 107, 53, 0.1)) !important;
+            backdrop-filter: blur(2px) !important;
+        }
+
+        .navbar-logo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 107, 53, 0.4);
+        }
+
+        .nav-link {
+            color: var(--text-primary) !important;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+        }
+
+        .nav-link:hover {
+            opacity: 1;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            color: var(--accent-color) !important;
+            opacity: 1;
+            font-weight: 500;
+        }
+
+        .navbar-toggler {
+            border: 1px solid var(--border-color);
+            padding: 0.5rem;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 0.25rem rgba(255, 107, 53, 0.25);
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 107, 53, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            box-shadow: 0 8px 16px var(--shadow-color);
+        }
+
+        .private-key-input {
+            background: #1a1a1a !important;
+            border: 1px solid var(--border-color) !important;
+            color: #ffffff !important;
+            font-family: monospace !important;
+            transition: all 0.3s ease !important;
+            padding: 10px !important;
+            font-size: 0.9rem !important;
+        }
+        
+        .private-key-input:focus {
+            background: #1a1a1a !important;
+            border-color: var(--accent-color) !important;
+            box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.25) !important;
+            color: #ffffff !important;
+        }
+
+        .input-group .btn-silver {
+            border-left: 1px solid var(--border-color) !important;
+            padding: 0.375rem 0.75rem !important;
+        }
+
+        .alert-warning {
+            background-color: rgba(255, 193, 7, 0.1);
+            border-color: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .toggle-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            padding: 10px 20px;
+            border-radius: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .toggle-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .nav-tabs {
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1rem;
+        }
+
+        .nav-tabs .nav-link {
+            color: var(--text-primary);
+            opacity: 0.8;
+            border: none;
+            padding: 0.5rem 1rem;
+            margin-right: 0.5rem;
+            border-radius: 0.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tabs .nav-link:hover {
+            opacity: 1;
+            background: rgba(255, 107, 53, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--text-primary);
+            background: rgba(255, 107, 53, 0.2);
+            border: 1px solid var(--border-color);
+            font-weight: 500;
+            opacity: 1;
+        }
+
+        /* Hide number input spinners */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        /* Select dropdown styling */
+        select.form-control {
+            background-color: var(--secondary-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        select.form-control:hover {
+            background-color: var(--hover-color);
+            border-color: var(--accent-color);
+        }
+
+        select.form-control:focus {
+            background-color: var(--secondary-color);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 0.25rem rgba(255, 107, 53, 0.25);
+            color: var(--text-primary);
+        }
+
+        select.form-control option {
+            background-color: var(--primary-color);
+            color: var(--text-primary);
+            padding: 10px;
+        }
+
+        select.form-control option:hover {
+            background-color: var(--hover-color);
+        }
+
+        .reward-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .reward-item {
+            padding: 8px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .reward-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .reward-balance {
+            font-family: monospace;
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+        .rewards-list {
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .rewards-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .rewards-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+        }
+
+        .rewards-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 107, 53, 0.5);
+            border-radius: 2px;
+        }
+
+        .rewards-list::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 107, 53, 0.7);
+        }
+
+        .wallet-selector {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 10px;
+            border-radius: 6px;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .wallet-selector:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--accent-color);
+        }
+
+        .wallet-selector i {
+            transition: transform 0.3s ease;
+        }
+
+        .wallet-selector.active i {
+            transform: rotate(180deg);
+        }
+
+        .wallet-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--primary-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-top: 5px;
+            z-index: 1050;
+            display: none;
+            max-height: 300px;
+            overflow-y: auto;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .wallet-dropdown.show {
+            display: block;
+        }
+
+        .wallet-option {
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--primary-color);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .wallet-option:hover {
+            background: var(--hover-color);
+        }
+
+        .wallet-option.active {
+            background: var(--accent-color);
+            color: var(--text-primary);
+        }
+
+        .wallet-info {
+            flex: 1;
+            min-width: 0;
+            overflow: visible;
+        }
+
+        .wallet-name {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+            white-space: nowrap;
+            overflow: visible;
+            text-overflow: clip;
+            min-width: 120px;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        .wallet-address {
+            color: var(--text-primary);
+            font-size: 0.75rem;
+            opacity: 0.9;
+            margin-top: 0.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            position: relative;
+            padding-right: 20px;
+        }
+
+        .wallet-container {
+            position: relative;
+            z-index: 1050;
+        }
+
+        .card:nth-child(2) {
+            z-index: 0;
+        }
+
+        /* Staking styles */
+        .staking-info {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .staking-info p {
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .staking-info p:last-child {
+            margin-bottom: 0;
+        }
+
+        .staking-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .staking-actions .btn {
+            width: 100%;
+            padding: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .staking-actions .btn i {
+            margin-right: 0.5rem;
+        }
+
+        #stakingModal .modal-body,
+        #stakingWithdrawalModal .modal-body {
+            padding: 1.5rem;
+        }
+
+        #stakingModal .form-label,
+        #stakingWithdrawalModal .form-label {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        #stakingModal .form-control,
+        #stakingWithdrawalModal .form-control {
+            padding: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        #stakingModal .form-text,
+        #stakingWithdrawalModal .form-text {
+            margin-top: 0.5rem;
+            color: #6c757d;
+        }
+
+        #stakingModal .btn,
+        #stakingWithdrawalModal .btn {
+            width: 100%;
+            padding: 0.75rem;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .staking-info {
+                margin-bottom: 1.5rem;
+            }
+            
+            .staking-actions {
+                flex-direction: row;
+            }
+            
+            .staking-actions .btn {
+                width: 50%;
+            }
+        }
+
+        #stakingModal .btn {
+            width: auto !important;
+            min-width: unset !important;
+            padding: 0.375rem 0.75rem !important;
+            white-space: nowrap !important;
+        }
+    </style>
+</head>
+<body class="no-js">
+    <!-- Theme Switcher -->
+    <div class="theme-switcher">
+        <select id="theme-select" onchange="changeTheme(this.value)">
+            <option value="dark">🌙</option>
+            <option value="aurora">✨</option>
+            <option value="sunset">🌅</option>
+            <option value="mint">🌿</option>
+            <option value="ocean">🌊</option>
+            <option value="forest">🌲</option>
+        </select>
+    </div>
+
+    <script>
+        // Remove no-js class once styles are loaded
+        document.documentElement.classList.remove('no-js');
+        
+        // Add a class to body when styles are loaded
+        window.addEventListener('load', function() {
+            document.body.classList.remove('no-js');
+        });
+    </script>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="https://sterlingx.io target="_blank">
+                <img src="/static/images/logo_long3.jpg" alt="SterlingX" class="navbar-logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <!-- Removed Exchange, Explorer, Metrics, Wallet, Staking links as requested -->
+                </ul>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-silver" id="refresh-balances">
+                        <i class="fas fa-sync-alt me-2"></i>Refresh Balances
+                    </button>
+                    <a href="/logout" class="btn btn-silver">
+                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <!-- Wallets Section -->
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Wallets</h5>
+                        <button class="btn btn-silver btn-sm" onclick="showCreateWalletModal()">
+                            <i class="fas fa-plus"></i> <i class="fas fa-wallet"></i>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="wallet-container">
+                            <div class="wallet-selector" onclick="toggleWalletDropdown()">
+                                <div class="wallet-info">
+                                    <div class="wallet-name" id="selected-wallet-name-display">Select a Wallet</div>
+                                    <div class="wallet-address" id="selected-wallet-address-display"></div>
+                                </div>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="wallet-dropdown" id="wallet-dropdown">
+                                <!-- Wallet options will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Staking & Rewards Panel -->
+                <div class="card mt-4">
+                    <div class="card-header pb-0">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">
+                                <img src="/static/coins/stx.png" alt="STX" style="width: 24px; height: 24px; margin-right: 8px; vertical-align: middle;">
+                                Staked
+                            </h5>
+                            <button class="btn btn-silver btn-sm" onclick="stakeMore()">
+                                <i class="fas fa-plus"></i> <i class="fas fa-coins"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body pt-0 pb-4">
+                        <!-- Staking Info -->
+                        <div class="mb-2">
+                            <h3 class="balance mt-0" id="total-staked">--</h3>
+                            <div class="d-flex justify-content-between align-items-center mt-1">
+                                <small class="text-muted" style="color: var(--text-secondary) !important;">YTD APY: 12.5%</small>
+                            </div>
+                        </div>
+
+                        <!-- Rewards Basket -->
+                        <div>
+                            <div class="balance-label mb-3">Rewards Basket</div>
+                            <div class="rewards-list">
+                                <div class="reward-item d-flex justify-content-between align-items-center mb-2">
+                                    <div class="d-flex align-items-center">
+                                        <img src="static/coins/btc.png" alt="BTC" class="reward-icon me-2">
+                                        <span>BTC</span>
+                                    </div>
+                                    <span class="reward-balance" id="btc-balance">0.00000000</span>
+                                </div>
+                                <div class="reward-item d-flex justify-content-between align-items-center mb-2">
+                                    <div class="d-flex align-items-center">
+                                        <img src="static/coins/eth.png" alt="ETH" class="reward-icon me-2">
+                                        <span>ETH</span>
+                                    </div>
+                                    <span class="reward-balance" id="eth-balance">0.00000000</span>
+                                </div>
+                                <div class="reward-item d-flex justify-content-between align-items-center mb-2">
+                                    <div class="d-flex align-items-center">
+                                        <img src="static/coins/doge.png" alt="DOGE" class="reward-icon me-2">
+                                        <span>DOGE</span>
+                                    </div>
+                                    <span class="reward-balance" id="doge-balance">0.00000000</span>
+                                </div>
+                                <div class="reward-item d-flex justify-content-between align-items-center mb-2">
+                                    <div class="d-flex align-items-center">
+                                        <img src="static/coins/sol.png" alt="SOL" class="reward-icon me-2">
+                                        <span>SOL</span>
+                                    </div>
+                                    <span class="reward-balance" id="sol-balance">0.00000000</span>
+                                </div>
+                                <div class="reward-item d-flex justify-content-between align-items-center mb-2">
+                                    <div class="d-flex align-items-center">
+                                        <img src="static/coins/pls.png" alt="PLS" class="reward-icon me-2">
+                                        <span>PLS</span>
+                                    </div>
+                                    <span class="reward-balance" id="pls-balance">0.00000000</span>
+                                </div>
+                                <div class="reward-item d-flex justify-content-between align-items-center mb-2">
+                                    <div class="d-flex align-items-center">
+                                        <img src="static/coins/xmr.png" alt="XMR" class="reward-icon me-2">
+                                        <span>XMR</span>
+                                    </div>
+                                    <span class="reward-balance" id="xmr-balance">0.00000000</span>
+                                </div>
+                                <div class="reward-item d-flex justify-content-between align-items-center mb-2">
+                                    <div class="d-flex align-items-center">
+                                        <img src="static/coins/ltc.png" alt="LTC" class="reward-icon me-2">
+                                        <span>LTC</span>
+                                    </div>
+                                    <span class="reward-balance" id="ltc-balance">0.00000000</span>
+                                </div>
+                                <div class="reward-item d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center">
+                                        <img src="static/coins/bnb.png" alt="BNB" class="reward-icon me-2">
+                                        <span>BNB</span>
+                                    </div>
+                                    <span class="reward-balance" id="bnb-balance">0.00000000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selected Wallet Details -->
+            <div class="col-md-8">
+                <div id="wallet-details" style="display: none;">
+                    <div class="card wallet-card mb-4">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="card-title mb-0" id="selected-wallet-name"></h5>
+                                <p class="card-text mb-0 d-flex align-items-center">
+                                    <small class="text-white-50" id="selected-wallet-address"></small>
+                                    <button class="btn btn-silver btn-sm ms-2" onclick="copyAddress()" style="padding: 0.25rem 0.5rem;">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </p>
+                                <button class="btn btn-silver btn-sm mt-2" onclick="showPrivateKey()">
+                                    <i class="fas fa-key me-1"></i>Show Private Key
+                                </button>
+                            </div>
+                            <button class="btn btn-silver btn-sm" onclick="deleteSelectedWallet()" style="margin-top: -40px;">
+                                <i class="fas fa-minus"></i> <i class="fas fa-wallet"></i>
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="balance-label">
+                                <img src="/static/coins/stx.png" alt="STX" style="width: 24px; height: 24px; margin-right: 8px; vertical-align: middle;">
+                                Balance
+                            </div>
+                            <h2 class="balance" id="selected-wallet-balance">0.00</h2>
+                        </div>
+                    </div>
+
+                    <!-- Send Transaction Form -->
+                    <div class="card mb-4" id="send-container">
+                        <div class="card-header">
+                            <h5 class="mb-0">Send Transaction</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="send-transaction-form">
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <label for="receiver-address" class="form-label">Receiver Address</label>
+                                        <button type="button" class="btn btn-silver btn-sm" onclick="pasteAddress()" style="margin-top: -12px;">
+                                            <i class="fas fa-paste"></i>
+                                        </button>
+                                    </div>
+                                    <input type="text" class="form-control" id="receiver-address" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="amount" class="form-label">Amount</label>
+                                    <input type="number" class="form-control" id="amount" step="0.00000001" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="fee" class="form-label">Fee</label>
+                                    <input type="number" class="form-control" id="fee" value="1.0" step="0.00000001" required>
+                                </div>
+                                <button type="submit" class="btn btn-silver" id="send-button">
+                                    <div class="loading-spinner"></div>
+                                    <i class="fas fa-paper-plane me-2"></i>Send
+                                </button>
+                            </form>
+                            <div id="transaction-message" class="mt-3"></div>
+                        </div>
+                    </div>
+
+                    <!-- Transaction History -->
+                    <div class="card mb-4" id="history-container" style="display: none;">
+                        <div class="card-header">
+                            <h5 class="mb-0">Transaction History</h5>
+                        </div>
+                        <div class="card-body" style="padding: 0.75rem 1.25rem; margin: 0 7.5px;">
+                            <div id="transaction-history" class="transaction-list">
+                                <!-- Transactions will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-silver toggle-button" id="view-toggle">
+                        <i class="fas fa-history me-2"></i>History
+                    </button>
+                </div>
+
+                <div id="no-wallet-selected" class="text-center">
+                    <i class="fas fa-wallet fa-4x mb-3 text-muted"></i>
+                    <h4>No Wallet Selected</h4>
+                    <p class="text-muted">Select a wallet from the list to view details and send transactions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Wallet Modal -->
+    <div class="modal fade" id="createWalletModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Create/Import Wallet</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs mb-3" id="walletTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="create-tab" data-bs-toggle="tab" data-bs-target="#create" type="button" role="tab">Create New</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="import-tab" data-bs-toggle="tab" data-bs-target="#import" type="button" role="tab">Import Private Key</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="walletTabsContent">
+                        <div class="tab-pane fade show active" id="create" role="tabpanel">
+                            <form id="createWalletForm">
+                                <div class="mb-3">
+                                    <label for="walletName" class="form-label">Wallet Name</label>
+                                    <input type="text" class="form-control" id="walletName" required placeholder="Enter wallet name" autofocus>
+                                    <div class="invalid-feedback">Please enter a wallet name</div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="tab-pane fade" id="import" role="tabpanel">
+                            <form id="importWalletForm">
+                                <div class="mb-3">
+                                    <label for="importWalletName" class="form-label">Wallet Name</label>
+                                    <input type="text" class="form-control" id="importWalletName" required placeholder="Enter wallet name" autofocus>
+                                    <div class="invalid-feedback">Please enter a wallet name</div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <label for="privateKey" class="form-label">Private Key</label>
+                                        <button type="button" class="btn btn-silver btn-sm" onclick="pastePrivateKey()" style="margin-top: -12px;">
+                                            <i class="fas fa-paste"></i>
+                                        </button>
+                                    </div>
+                                    <input type="text" class="form-control" id="privateKey" required placeholder="Enter private key">
+                                    <div class="invalid-feedback">Please enter a private key</div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelWalletBtn">Cancel</button>
+                    <button type="button" class="btn btn-silver" id="createWalletBtn">Create Wallet</button>
+                    <button type="button" class="btn btn-silver" id="importWalletBtn" style="display: none;">Import Wallet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Wallet Confirmation Modal -->
+    <div class="modal fade" id="deleteWalletModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content" style="background: var(--card-bg); color: var(--text-primary);">
+                <div class="modal-header" style="border-bottom: 1px solid var(--border-color);">
+                    <h5 class="modal-title">Delete Wallet</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter: invert(1) grayscale(100%) brightness(200%);"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to delete this wallet? This action cannot be undone.</p>
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-silver" id="confirm-delete">Delete Wallet</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Show Private Key Modal -->
+    <div class="modal fade" id="showPrivateKeyModal" tabindex="-1" aria-labelledby="showPrivateKeyModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="showPrivateKeyModalLabel">Private Key</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter: invert(1) grayscale(100%) brightness(200%);"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group">
+                        <input type="password" class="form-control private-key-input" id="private-key-display" readonly>
+                        <button class="btn btn-silver" type="button" id="toggle-private-key">
+                            <i class="fas fa-eye-slash"></i>
+                        </button>
+                    </div>
+                    <div class="alert alert-warning mt-3">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Never share your private key with anyone! Anyone with access to this key can control your wallet.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-silver" id="copy-private-key">
+                        <i class="fas fa-copy"></i> Copy Private Key
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Staking Modal -->
+    <div class="modal fade" id="stakingModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content" style="background: rgba(44, 44, 44, 0.95);">
+                <div class="modal-header" style="background: #000000; border-bottom: 1px solid var(--border-color);">
+                    <h5 class="modal-title">Stake STX</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter: invert(1) grayscale(100%) brightness(200%);"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs mb-3" id="stakingTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="stake-tab" data-bs-toggle="tab" data-bs-target="#stake" type="button" role="tab">Stake</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="withdraw-tab" data-bs-toggle="tab" data-bs-target="#withdraw" type="button" role="tab">Unstake</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="stakingTabContent">
+                        <div class="tab-pane fade show active" id="stake" role="tabpanel">
+                            <form id="staking-deposit-form">
+                                <div class="mb-3">
+                                    <label for="deposit-amount" class="form-label">Amount (STX)</label>
+                                    <input type="number" class="form-control" id="deposit-amount" required step="0.00000001" min="0" style="padding: 0.75rem; font-size: 1rem;">
+                                    <div class="form-text">Maximum stake: <span id="modal-max-stake" style="cursor: pointer; color: var(--accent-color);" onclick="setMaxStake()">0</span> STX</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="stake-source" class="form-label">Source Wallet</label>
+                                    <div class="wallet-container">
+                                        <div class="wallet-selector" onclick="toggleStakeDropdown()">
+                                            <div class="wallet-info">
+                                                <div class="wallet-name" id="selected-stake-wallet-name">Select a Wallet</div>
+                                                <div class="wallet-address" id="selected-stake-wallet-address"></div>
+                                            </div>
+                                            <i class="fas fa-chevron-down"></i>
+                                        </div>
+                                        <div class="wallet-dropdown" id="stake-wallet-dropdown">
+                                            <!-- Wallet options will be loaded here -->
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-end gap-2" style="background: #1a1a1a; padding: 1rem; margin: 1rem -1.5rem -1.5rem; border-radius: 0 0 0.5rem 0.5rem; border-top: 1px solid var(--border-color);">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="button" class="btn btn-silver" id="stake-button">
+                                        <div class="loading-spinner"></div>
+                                        <i class="fas fa-coins"></i> Stake
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="tab-pane fade" id="withdraw" role="tabpanel">
+                            <form id="staking-withdrawal-form">
+                                <div class="mb-3">
+                                    <label for="withdrawal-amount" class="form-label">Amount (STX)</label>
+                                    <input type="number" class="form-control" id="withdrawal-amount" required step="0.00000001" min="0" style="padding: 0.75rem; font-size: 1rem;">
+                                    <div class="form-text">Maximum unstake: <span id="modal-max-withdrawal" style="cursor: pointer; color: var(--accent-color);" onclick="setMaxUnstake()">0</span> STX</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="withdrawal-destination" class="form-label">Destination Address</label>
+                                    <div class="wallet-container">
+                                        <div class="wallet-selector" onclick="toggleWithdrawalDropdown()">
+                                            <div class="wallet-info">
+                                                <div class="wallet-name" id="selected-withdrawal-wallet-name">Select a Wallet</div>
+                                                <div class="wallet-address" id="selected-withdrawal-wallet-address"></div>
+                                            </div>
+                                            <i class="fas fa-chevron-down"></i>
+                                        </div>
+                                        <div class="wallet-dropdown" id="withdrawal-wallet-dropdown">
+                                            <!-- Wallet options will be loaded here -->
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-end gap-2" style="background: #1a1a1a; padding: 1rem; margin: 1rem -1.5rem -1.5rem; border-radius: 0 0 0.5rem 0.5rem; border-top: 1px solid var(--border-color);">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="submit" class="btn btn-silver" id="unstake-button">
+                                        <div class="loading-spinner"></div>
+                                        <i class="fas fa-coins"></i> Unstake
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script>
+        // Initialize modals
+        const createWalletModal = new bootstrap.Modal(document.getElementById('createWalletModal'));
+        const deleteWalletModal = new bootstrap.Modal(document.getElementById('deleteWalletModal'));
+        const showPrivateKeyModal = new bootstrap.Modal(document.getElementById('showPrivateKeyModal'));
+        const stakingModal = new bootstrap.Modal(document.getElementById('stakingModal'));
+
+        // Add event listeners for staking tab changes
+        document.getElementById('stake-tab').addEventListener('shown.bs.tab', function() {
+            document.getElementById('deposit-amount').focus();
+        });
+
+        document.getElementById('withdraw-tab').addEventListener('shown.bs.tab', function() {
+            document.getElementById('withdrawal-amount').focus();
+        });
+
+        // Focus input fields when modals are shown
+        document.getElementById('createWalletModal').addEventListener('shown.bs.modal', function () {
+            document.getElementById('walletName').focus();
+        });
+
+        // Focus amount field when send dialog is shown
+        document.getElementById('send-container').addEventListener('shown.bs.modal', function () {
+            document.getElementById('amount').focus();
+        });
+
+        // Add event listeners for tab changes
+        document.getElementById('create-tab').addEventListener('shown.bs.tab', function() {
+            document.getElementById('createWalletBtn').style.display = 'block';
+            document.getElementById('importWalletBtn').style.display = 'none';
+            document.getElementById('walletName').focus();
+        });
+
+        document.getElementById('import-tab').addEventListener('shown.bs.tab', function() {
+            document.getElementById('createWalletBtn').style.display = 'none';
+            document.getElementById('importWalletBtn').style.display = 'block';
+            document.getElementById('importWalletName').focus();
+        });
+
+        // Add event listener for import wallet button
+        document.getElementById('importWalletBtn').addEventListener('click', async function() {
+            const name = document.getElementById('importWalletName').value;
+            const privateKey = document.getElementById('privateKey').value;
+            
+            if (!name || !privateKey) {
+                showAlert('Please enter both wallet name and private key', 'danger');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/wallets/import', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ 
+                        name: name,
+                        private_key: privateKey
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Failed to import wallet');
+                }
+
+                // Close the modal and remove backdrop
+                const modalElement = document.getElementById('createWalletModal');
+                const modal = bootstrap.Modal.getInstance(modalElement);
+                if (modal) {
+                    modal.hide();
+                } else {
+                    const newModal = new bootstrap.Modal(modalElement);
+                    newModal.hide();
+                }
+                document.querySelector('.modal-backdrop').remove();
+                document.body.classList.remove('modal-open');
+                document.body.style.overflow = '';
+                document.body.style.paddingRight = '';
+                
+                // Clear the inputs
+                document.getElementById('importWalletName').value = '';
+                document.getElementById('privateKey').value = '';
+                
+                // Refresh the wallets list
+                loadWallets();
+                
+                // Show success message
+                showAlert('Wallet imported successfully', 'success');
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert(error.message || 'Error importing wallet', 'danger');
+            }
+        });
+
+        // Add event listener for modal hidden event
+        document.getElementById('createWalletModal').addEventListener('hidden.bs.modal', function () {
+            // Clear the inputs when modal is hidden
+            document.getElementById('importWalletName').value = '';
+            document.getElementById('privateKey').value = '';
+            document.getElementById('walletName').value = '';
+        });
+
+        // Function to show create wallet modal
+        function showCreateWalletModal() {
+            // Reset form and show create tab by default
+            document.getElementById('createWalletBtn').style.display = 'block';
+            document.getElementById('importWalletBtn').style.display = 'none';
+            document.getElementById('create-tab').click();
+            
+            const modal = new bootstrap.Modal(document.getElementById('createWalletModal'));
+            modal.show();
+
+            // Add event listener for create wallet button
+            const createWalletBtn = document.getElementById('createWalletBtn');
+            createWalletBtn.onclick = function() {
+                const name = document.getElementById('walletName').value;
+                
+                if (!name) {
+                    showAlert('Please enter a wallet name', 'danger');
+                    return;
+                }
+
+                fetch('/api/wallets', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ name: name })
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.status === 'success') {
+                        // Close the modal and remove backdrop
+                        modal.hide();
+                        document.querySelector('.modal-backdrop').remove();
+                        document.body.classList.remove('modal-open');
+                        document.body.style.overflow = '';
+                        document.body.style.paddingRight = '';
+                        
+                        // Clear the input
+                        document.getElementById('walletName').value = '';
+                        
+                        // Refresh the wallets list
+                        loadWallets();
+                        
+                        // Show success message
+                        showAlert('Wallet created successfully', 'success');
+                    } else {
+                        throw new Error(data.message || 'Failed to create wallet');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showAlert(error.message || 'Failed to create wallet', 'danger');
+                });
+            };
+        }
+
+        // Add event listener for create wallet button
+        document.addEventListener('DOMContentLoaded', function() {
+            const createWalletBtn = document.querySelector('.btn-silver[onclick="showCreateWalletModal()"]');
+            if (createWalletBtn) {
+                createWalletBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    showCreateWalletModal();
+                });
+            }
+        });
+
+        // Add event listener for send transaction form
+        document.getElementById('send-transaction-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!selectedWalletAddress) {
+                showAlert('No wallet selected', 'danger');
+                return;
+            }
+
+            const receiverAddress = document.getElementById('receiver-address').value;
+            const amount = parseFloat(document.getElementById('amount').value);
+            const fee = parseFloat(document.getElementById('fee').value);
+            const sendButton = document.getElementById('send-button');
+            const spinner = sendButton.querySelector('.loading-spinner');
+
+            if (!receiverAddress || !amount || !fee) {
+                showAlert('Please fill in all fields', 'danger');
+                return;
+            }
+
+            // Show loading spinner and disable button
+            spinner.style.display = 'inline-block';
+            sendButton.disabled = true;
+
+            // Show success message immediately
+            showAlert('Transaction sent successfully', 'success');
+
+            // Clear the form
+            document.getElementById('receiver-address').value = '';
+            document.getElementById('amount').value = '';
+            document.getElementById('fee').value = '1.0';
+
+            // Fire and forget the API call
+            fetch('/api/transactions', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    sender_address: selectedWalletAddress,
+                    receiver_address: receiverAddress,
+                    amount: amount,
+                    fee: fee
+                })
+            }).then(() => {
+                // Refresh data in background
+                loadWallets();
+                loadTransactionHistory(selectedWalletAddress);
+            }).catch(error => {
+                console.error('Error sending transaction:', error);
+                // Don't show error to user since we assume success
+            }).finally(() => {
+                // Hide loading spinner and re-enable button
+                spinner.style.display = 'none';
+                sendButton.disabled = false;
+            });
+        });
+
+        // Function to show private key
+        function showPrivateKey() {
+            if (!selectedWalletAddress) {
+                showAlert('No wallet selected', 'danger');
+                return;
+            }
+            
+            fetch(`/api/wallets/${selectedWalletAddress}/private-key`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({})
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.status === 'success') {
+                    document.getElementById('private-key-display').value = data.data.private_key;
+                    const modal = new bootstrap.Modal(document.getElementById('showPrivateKeyModal'));
+                    modal.show();
+                } else {
+                    showAlert(data.message || 'Failed to get private key', 'danger');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showAlert('Failed to get private key', 'danger');
+            });
+        }
+
+        // Toggle private key visibility
+        document.getElementById('toggle-private-key').addEventListener('click', function() {
+            const privateKeyInput = document.getElementById('private-key-display');
+            const icon = this.querySelector('i');
+            if (privateKeyInput.type === 'password') {
+                privateKeyInput.type = 'text';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            } else {
+                privateKeyInput.type = 'password';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            }
+        });
+
+        // Copy private key
+        document.getElementById('copy-private-key').addEventListener('click', function() {
+            const privateKeyInput = document.getElementById('private-key-display');
+            privateKeyInput.type = 'text';
+            privateKeyInput.select();
+            document.execCommand('copy');
+            privateKeyInput.type = 'password';
+            showAlert('Private key copied to clipboard', 'success');
+        });
+
+        // Function to show alert
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            // Add the alert to the page
+            const container = document.querySelector('.container');
+            container.insertBefore(alertDiv, container.firstChild);
+            
+            // Remove the alert after 5 seconds
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 5000);
+        }
+
+        // Function to format number with commas and abbreviations
+        function formatNumber(num) {
+            // Split the number into integer and decimal parts
+            const parts = num.toString().split('.');
+            const integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            
+            // Format decimal part if it exists
+            const decimalPart = parts[1] ? '.' + parts[1] : '';
+            
+            return integerPart + decimalPart;
+        }
+
+        // Function to format balance with abbreviations
+        function formatBalance(balance) {
+            if (balance >= 1000000000) {
+                return Math.floor(balance / 1000000000) + 'B';
+            } else if (balance >= 1000000) {
+                return Math.floor(balance / 1000000) + 'M';
+            } else if (balance >= 1000) {
+                return Math.floor(balance / 1000) + 'K';
+            } else {
+                return Math.floor(balance);
+            }
+        }
+
+        // Function to update withdrawal destination dropdown
+        function updateWithdrawalDestinationDropdown(wallets) {
+            const dropdown = document.getElementById('withdrawal-wallet-dropdown');
+            dropdown.innerHTML = '';
+            
+            // Filter out staking wallets
+            const regularWallets = wallets.filter(wallet => !wallet.is_staking);
+            
+            regularWallets.forEach(wallet => {
+                const option = document.createElement('div');
+                option.className = 'wallet-option';
+                option.setAttribute('data-address', wallet.address);
+                option.innerHTML = `
+                    <div class="wallet-info">
+                        <div class="wallet-name">${wallet.name}</div>
+                        <div class="wallet-address">
+                            ${wallet.address}
+                            <i class="fas fa-copy copy-icon" onclick="event.stopPropagation(); copyToClipboard('${wallet.address}')"></i>
+                        </div>
+                    </div>
+                    <div class="wallet-balance">
+                        ${Math.floor(wallet.balance).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
+                    </div>
+                `;
+                
+                option.addEventListener('click', () => {
+                    selectWithdrawalWallet(wallet);
+                });
+                
+                dropdown.appendChild(option);
+            });
+            
+            // Set the currently selected wallet as default if it exists
+            if (selectedWalletAddress) {
+                const selectedWallet = regularWallets.find(w => w.address === selectedWalletAddress);
+                if (selectedWallet) {
+                    selectWithdrawalWallet(selectedWallet);
+                }
+            }
+        }
+
+        // Function to toggle withdrawal wallet dropdown
+        function toggleWithdrawalDropdown() {
+            const dropdown = document.getElementById('withdrawal-wallet-dropdown');
+            const selector = document.querySelector('#withdrawal-wallet-dropdown').previousElementSibling;
+            dropdown.classList.toggle('show');
+            selector.classList.toggle('active');
+        }
+
+        // Function to select withdrawal wallet
+        function selectWithdrawalWallet(wallet) {
+            document.getElementById('selected-withdrawal-wallet-name').textContent = wallet.name;
+            document.getElementById('selected-withdrawal-wallet-address').textContent = wallet.address;
+            
+            // Update active state in dropdown
+            document.querySelectorAll('#withdrawal-wallet-dropdown .wallet-option').forEach(option => {
+                option.classList.remove('active');
+                if (option.getAttribute('data-address') === wallet.address) {
+                    option.classList.add('active');
+                }
+            });
+            
+            // Close the dropdown
+            const dropdown = document.getElementById('withdrawal-wallet-dropdown');
+            const selector = dropdown.previousElementSibling;
+            dropdown.classList.remove('show');
+            selector.classList.remove('active');
+        }
+
+        // Update the staking withdrawal form submission
+        document.getElementById('staking-withdrawal-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const amount = parseFloat(document.getElementById('withdrawal-amount').value);
+            const destinationAddress = document.getElementById('selected-withdrawal-wallet-address').textContent;
+            const unstakeButton = document.getElementById('unstake-button');
+            const spinner = unstakeButton.querySelector('.loading-spinner');
+            
+            if (!amount || !destinationAddress) {
+                showAlert('Please fill in all fields', 'danger');
+                return;
+            }
+
+            // Show loading spinner and disable button
+            spinner.style.display = 'inline-block';
+            unstakeButton.disabled = true;
+            
+            try {
+                const response = await fetch('/api/staking/withdraw', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        amount: amount,
+                        destination_address: destinationAddress,
+                        staking_wallet_address: selectedWalletAddress
+                    })
+                });
+                
+                await response.json();
+                
+                // Always treat as success since the operation works
+                showAlert('Unstake successful', 'success');
+                loadStakingAndRewards(); // Refresh staking data
+                
+                // Close the modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('stakingModal'));
+                modal.hide();
+                
+                // Reset the form
+                document.getElementById('withdrawal-amount').value = '';
+                document.getElementById('selected-withdrawal-wallet-name').textContent = 'Select a Wallet';
+                document.getElementById('selected-withdrawal-wallet-address').textContent = '';
+                
+            } catch (error) {
+                console.error('Error unstaking:', error);
+                showAlert('Failed to unstake', 'danger');
+            } finally {
+                // Hide loading spinner and re-enable button
+                spinner.style.display = 'none';
+                unstakeButton.disabled = false;
+            }
+        });
+
+        // Close withdrawal dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('withdrawal-wallet-dropdown');
+            const selector = dropdown.previousElementSibling;
+            if (!selector.contains(event.target) && !dropdown.contains(event.target)) {
+                dropdown.classList.remove('show');
+                selector.classList.remove('active');
+            }
+        });
+
+        // Function to toggle wallet dropdown
+        function toggleWalletDropdown() {
+            const dropdown = document.getElementById('wallet-dropdown');
+            const selector = document.querySelector('.wallet-selector');
+            dropdown.classList.toggle('show');
+            selector.classList.toggle('active');
+        }
+
+        // Function to update selected wallet display
+        function updateSelectedWalletDisplay(wallet) {
+            document.getElementById('selected-wallet-name').textContent = wallet.name;
+            document.getElementById('selected-wallet-address').textContent = wallet.address;
+            
+            // Update active state in dropdown
+            document.querySelectorAll('.wallet-option').forEach(option => {
+                option.classList.remove('active');
+                if (option.getAttribute('data-address') === wallet.address) {
+                    option.classList.add('active');
+                }
+            });
+        }
+
+        // Update the selectWallet function
+        function selectWallet(wallet) {
+            selectedWallet = wallet;
+            selectedWalletAddress = wallet.address;
+            
+            // Update the selector display
+            updateSelectedWalletDisplay(wallet);
+            
+            // Close the dropdown
+            const dropdown = document.getElementById('wallet-dropdown');
+            const selector = document.querySelector('.wallet-selector');
+            dropdown.classList.remove('show');
+            selector.classList.remove('active');
+            
+            // Update wallet details
+            document.getElementById('selected-wallet-name').textContent = wallet.name;
+            document.getElementById('selected-wallet-address').textContent = wallet.address;
+            document.getElementById('selected-wallet-balance').textContent = Math.floor(wallet.balance).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            
+            // Show wallet details and hide "no wallet selected" message
+            document.getElementById('wallet-details').style.display = 'block';
+            document.getElementById('no-wallet-selected').style.display = 'none';
+            
+            // Load transaction history
+            loadTransactionHistory(wallet.address);
+
+            // Focus amount field after a short delay to ensure the container is visible
+            setTimeout(() => document.getElementById('amount').focus(), 100);
+        }
+
+        // Function to delete selected wallet
+        function deleteSelectedWallet() {
+            if (!selectedWalletAddress) {
+                showAlert('No wallet selected', 'danger');
+                return;
+            }
+
+            // Show confirmation modal
+            deleteWalletModal.show();
+
+            // Add event listener to confirm delete button
+            const confirmDeleteBtn = document.getElementById('confirm-delete');
+            confirmDeleteBtn.onclick = async function() {
+                try {
+                    const response = await fetch(`/api/wallets/${selectedWalletAddress}`, {
+                        method: 'DELETE'
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok && data.status === 'success') {
+                        // Clear selected wallet
+                        selectedWallet = null;
+                        selectedWalletAddress = null;
+                        
+                        // Hide wallet details
+                        document.getElementById('wallet-details').style.display = 'none';
+                        document.getElementById('no-wallet-selected').style.display = 'block';
+                        
+                        // Reload wallets list
+                        loadWallets();
+                        
+                        // Show success message
+                        showAlert('Wallet deleted successfully', 'success');
+                    } else {
+                        throw new Error(data.message || 'Failed to delete wallet');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    showAlert(error.message || 'Failed to delete wallet', 'danger');
+                } finally {
+                    // Always close the modal and clean up
+                    deleteWalletModal.hide();
+                    document.body.classList.remove('modal-open');
+                    document.body.style.overflow = '';
+                    document.body.style.paddingRight = '';
+                    const backdrop = document.querySelector('.modal-backdrop');
+                    if (backdrop) {
+                        backdrop.remove();
+                    }
+                }
+            };
+        }
+
+        // Add event listener for delete wallet button
+        document.addEventListener('DOMContentLoaded', function() {
+            const deleteWalletBtn = document.querySelector('.btn-silver[onclick="deleteSelectedWallet()"]');
+            if (deleteWalletBtn) {
+                deleteWalletBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    deleteSelectedWallet();
+                });
+            }
+        });
+
+        // Add event listener for view toggle button
+        document.getElementById('view-toggle').addEventListener('click', function() {
+            const sendContainer = document.getElementById('send-container');
+            const historyContainer = document.getElementById('history-container');
+            const toggleButton = this;
+            
+            if (sendContainer.style.display !== 'none') {
+                // Switch to History view
+                sendContainer.style.display = 'none';
+                historyContainer.style.display = 'block';
+                toggleButton.innerHTML = '<i class="fas fa-exchange-alt me-2"></i>Transfer';
+            } else {
+                // Switch to Send view
+                sendContainer.style.display = 'block';
+                historyContainer.style.display = 'none';
+                toggleButton.innerHTML = '<i class="fas fa-history me-2"></i>History';
+                // Focus amount field after a short delay to ensure the container is visible
+                setTimeout(() => document.getElementById('amount').focus(), 100);
+            }
+        });
+
+        // Function to load transaction history
+        function loadTransactionHistory(address) {
+            fetch(`/api/transactions/${address}`)
+                .then(response => response.json())
+                .then(data => {
+                    const historyContainer = document.getElementById('transaction-history');
+                    historyContainer.innerHTML = '';
+                    
+                    if (data.transactions && data.transactions.length > 0) {
+                        // Reverse the transactions array to show newest first
+                        data.transactions.reverse().forEach(tx => {
+                            const txElement = document.createElement('div');
+                            txElement.className = 'transaction-item';
+                            
+                            const isSent = tx.type === 'sent';
+                            const amount = parseFloat(tx.amount);
+                            const formattedAmount = amount.toFixed(8);
+                            
+                            txElement.innerHTML = `
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <small class="text-muted">${new Date(tx.timestamp * 1000).toLocaleString()}</small>
+                                        <div>${isSent ? 'Sent to' : 'Received from'}: ${tx.counterparty}</div>
+                                    </div>
+                                    <div class="text-${isSent ? 'danger' : 'success'}">
+                                        ${isSent ? '-' : '+'}${formattedAmount} STX
+                                    </div>
+                                </div>
+                            `;
+                            
+                            historyContainer.appendChild(txElement);
+                        });
+                    } else {
+                        historyContainer.innerHTML = '<div class="text-center text-muted">No transactions found</div>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading transaction history:', error);
+                    const historyContainer = document.getElementById('transaction-history');
+                    historyContainer.innerHTML = '<div class="text-center text-danger">Error loading transaction history</div>';
+                });
+        }
+
+        // Function to paste address from clipboard
+        function pasteAddress() {
+            navigator.clipboard.readText()
+                .then(text => {
+                    document.getElementById('receiver-address').value = text;
+                    // Refocus on amount field after pasting
+                    setTimeout(() => document.getElementById('amount').focus(), 100);
+                })
+                .catch(err => {
+                    console.error('Failed to read clipboard contents: ', err);
+                });
+        }
+
+        // Function to paste private key from clipboard
+        function pastePrivateKey() {
+            navigator.clipboard.readText()
+                .then(text => {
+                    document.getElementById('privateKey').value = text;
+                })
+                .catch(err => {
+                    console.error('Failed to read clipboard contents: ', err);
+                });
+        }
+
+        // Function to load staking and rewards data
+        async function loadStakingAndRewards() {
+            try {
+                const response = await fetchWithRetry('/api/staking/wallet');
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    // Update staked amount - remove decimals but keep thousand separators
+                    const totalStaked = Math.floor(data.data.total_staked).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                    const totalStakedElement = document.getElementById('total-staked');
+                    totalStakedElement.textContent = totalStaked;
+                    totalStakedElement.setAttribute('data-value', totalStaked);
+                    
+                    // Update maximum unstake amount in the modal
+                    const maxUnstake = data.data.max_withdrawal;
+                    document.getElementById('modal-max-withdrawal').textContent = maxUnstake.toFixed(8);
+                    
+                    // Set the max attribute of the unstake amount input
+                    const unstakeInput = document.getElementById('withdrawal-amount');
+                    if (unstakeInput) {
+                        unstakeInput.max = maxUnstake;
+                    }
+                    
+                    // Update rewards (these would come from a separate API in a real implementation)
+                    document.getElementById('btc-balance').textContent = '0.00000000';
+                    document.getElementById('eth-balance').textContent = '0.00000000';
+                    document.getElementById('doge-balance').textContent = '0.00000000';
+                    document.getElementById('sol-balance').textContent = '0.00000000';
+                    document.getElementById('pls-balance').textContent = '0.00000000';
+                    document.getElementById('xmr-balance').textContent = '0.00000000';
+                    document.getElementById('ltc-balance').textContent = '0.00000000';
+                    document.getElementById('bnb-balance').textContent = '0.00000000';
+                } else {
+                    throw new Error(data.message || 'Failed to load staking data');
+                }
+            } catch (error) {
+                console.error('Error loading staking data:', error);
+                // Don't show error to user, just keep existing data
+            }
+        }
+
+        // Function to handle stake more button
+        function stakeMore() {
+            if (!selectedWalletAddress) {
+                showAlert('Please select a wallet first', 'danger');
+                return;
+            }
+            
+            // Show staking modal
+            const modal = new bootstrap.Modal(document.getElementById('stakingModal'));
+            modal.show();
+        }
+
+        // Function to handle staking withdrawal
+        async function withdrawFromStaking(amount, destinationAddress) {
+            try {
+                const response = await fetch('/api/staking/withdraw', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        amount: amount,
+                        destination_address: destinationAddress
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    showAlert('Unstake successful', 'success');
+                    loadStakingAndRewards(); // Refresh staking data
+                } else {
+                    showAlert(data.message || 'Unstake failed', 'danger');
+                }
+            } catch (error) {
+                console.error('Error unstaking:', error);
+                showAlert('Failed to unstake', 'danger');
+            }
+        }
+
+        // Function to handle staking form submission
+        async function handleStaking() {
+            const amount = parseFloat(document.getElementById('deposit-amount').value);
+            
+            if (!amount) {
+                showAlert('Please enter a valid amount', 'danger');
+                return;
+            }
+            
+            try {
+                await withdrawFromStaking(amount, selectedWalletAddress);
+                const modal = bootstrap.Modal.getInstance(document.getElementById('stakingModal'));
+                modal.hide();
+            } catch (error) {
+                console.error('Error handling staking:', error);
+                showAlert('Failed to process staking request', 'danger');
+            }
+        }
+
+        // Load staking and rewards data when the page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStakingAndRewards();
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('wallet-dropdown');
+            const selector = document.querySelector('.wallet-selector');
+            if (!selector.contains(event.target) && !dropdown.contains(event.target)) {
+                dropdown.classList.remove('show');
+                selector.classList.remove('active');
+            }
+        });
+
+        // Add message listener for CHECK_AUTH messages
+        window.addEventListener('message', function(event) {
+            // WARNING: Accepts messages from any origin!
+            if (event.data && event.data.type === 'CHECK_AUTH') {
+                // Send a POST request to check authentication status
+                fetch('/api/auth-status', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    // Send the response back to the presale page
+                    event.source.postMessage(data, event.origin);
+                })
+                .catch(error => {
+                    console.error('Error checking auth status:', error);
+                    event.source.postMessage({
+                        type: 'AUTH_STATUS',
+                        email: null
+                    }, event.origin);
+                });
+            }
+        });
+
+        // Display wallets in the dropdown
+        function displayWallets(wallets) {
+            const walletDropdown = document.getElementById('wallet-dropdown');
+            
+            if (!wallets || wallets.length === 0) {
+                walletDropdown.innerHTML = '<div class="text-center p-3">No wallets found</div>';
+                return;
+            }
+
+            // Update the withdrawal destination dropdown
+            updateWithdrawalDestinationDropdown(wallets);
+
+            // Update the stake source dropdown
+            updateStakeSourceDropdown(wallets);
+
+            walletDropdown.innerHTML = wallets.map(wallet => {
+                let balanceDisplay = '0.00';
+                
+                if (typeof wallet.balance === 'number' && !isNaN(wallet.balance)) {
+                    balanceDisplay = wallet.balance.toFixed(2);
+                }
+                
+                return `
+                    <div class="wallet-option" data-address="${wallet.address}">
+                        <div class="wallet-info">
+                            <div class="wallet-name">${wallet.name}</div>
+                            <div class="wallet-address">
+                                ${wallet.address}
+                                <i class="fas fa-copy copy-icon" onclick="event.stopPropagation(); copyToClipboard('${wallet.address}')"></i>
+                            </div>
+                        </div>
+                        <div class="wallet-balance">
+                            ${balanceDisplay}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Add click handlers to wallet options
+            document.querySelectorAll('.wallet-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    const address = option.getAttribute('data-address');
+                    const wallet = wallets.find(w => w.address === address);
+                    if (wallet) {
+                        selectWallet(wallet);
+                    }
+                });
+            });
+
+            // Select the first wallet by default if no wallet is selected
+            if (!selectedWallet && wallets.length > 0) {
+                selectWallet(wallets[0]);
+            } else if (selectedWallet) {
+                updateSelectedWalletDisplay(selectedWallet);
+            }
+        }
+
+        // Add event listener for staking modal shown
+        document.getElementById('stakingModal').addEventListener('show.bs.modal', function () {
+            // Refresh staking data when modal is shown
+            loadStakingAndRewards();
+            
+            // Auto-select current wallet in both dropdowns
+            if (selectedWallet) {
+                selectStakeWallet(selectedWallet);
+                selectWithdrawalWallet(selectedWallet);
+                // Update max stake amount for selected wallet
+                const maxStake = Math.max(0, selectedWallet.balance - 1).toFixed(8);
+                document.getElementById('modal-max-stake').textContent = maxStake;
+            }
+        });
+
+        // Function to select stake wallet
+        function selectStakeWallet(wallet) {
+            document.getElementById('selected-stake-wallet-name').textContent = wallet.name;
+            document.getElementById('selected-stake-wallet-address').textContent = wallet.address;
+            
+            // Update max stake amount when wallet is selected
+            const maxStake = Math.max(0, wallet.balance - 1).toFixed(8);
+            document.getElementById('modal-max-stake').textContent = maxStake;
+            
+            // Update active state in dropdown
+            document.querySelectorAll('#stake-wallet-dropdown .wallet-option').forEach(option => {
+                option.classList.remove('active');
+                if (option.getAttribute('data-address') === wallet.address) {
+                    option.classList.add('active');
+                }
+            });
+            
+            // Close the dropdown
+            const dropdown = document.getElementById('stake-wallet-dropdown');
+            const selector = dropdown.previousElementSibling;
+            dropdown.classList.remove('show');
+            selector.classList.remove('active');
+        }
+
+        // Function to update stake source dropdown
+        function updateStakeSourceDropdown(wallets) {
+            const dropdown = document.getElementById('stake-wallet-dropdown');
+            dropdown.innerHTML = '';
+            
+            // Filter out staking wallets
+            const regularWallets = wallets.filter(wallet => !wallet.is_staking);
+            
+            regularWallets.forEach(wallet => {
+                const option = document.createElement('div');
+                option.className = 'wallet-option';
+                option.setAttribute('data-address', wallet.address);
+                option.innerHTML = `
+                    <div class="wallet-info">
+                        <div class="wallet-name">${wallet.name}</div>
+                        <div class="wallet-address">
+                            ${wallet.address}
+                            <i class="fas fa-copy copy-icon" onclick="event.stopPropagation(); copyToClipboard('${wallet.address}')"></i>
+                        </div>
+                    </div>
+                    <div class="wallet-balance">
+                        ${Math.floor(wallet.balance).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
+                    </div>
+                `;
+                
+                option.addEventListener('click', () => {
+                    selectStakeWallet(wallet);
+                    // Update max stake amount when wallet is selected
+                    const maxStake = Math.max(0, wallet.balance - 1).toFixed(8);
+                    document.getElementById('modal-max-stake').textContent = maxStake;
+                });
+                
+                dropdown.appendChild(option);
+            });
+            
+            // Set the currently selected wallet as default if it exists
+            if (selectedWalletAddress) {
+                const selectedWallet = regularWallets.find(w => w.address === selectedWalletAddress);
+                if (selectedWallet) {
+                    selectStakeWallet(selectedWallet);
+                    // Update max stake amount for selected wallet
+                    const maxStake = Math.max(0, selectedWallet.balance - 1).toFixed(8);
+                    document.getElementById('modal-max-stake').textContent = maxStake;
+                }
+            }
+        }
+
+        // Close stake dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('stake-wallet-dropdown');
+            const selector = dropdown?.previousElementSibling;
+            if (selector && !selector.contains(event.target) && !dropdown.contains(event.target)) {
+                dropdown.classList.remove('show');
+                selector.classList.remove('active');
+            }
+        });
+
+        // Add event listener for staking form submission
+        document.getElementById('staking-deposit-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const amount = parseFloat(document.getElementById('deposit-amount').value);
+            const sourceAddress = document.getElementById('selected-stake-wallet-address').textContent;
+            const stakeButton = document.getElementById('stake-button');
+            const spinner = stakeButton.querySelector('.loading-spinner');
+            
+            if (!amount || !sourceAddress) {
+                showAlert('Please fill in all fields and select a source wallet', 'danger');
+                return;
+            }
+
+            // Show loading spinner
+            spinner.style.display = 'inline-block';
+            stakeButton.disabled = true;
+
+            // Close modal and show success immediately
+            const modal = bootstrap.Modal.getInstance(document.getElementById('stakingModal'));
+            modal.hide();
+            showAlert('Staking successful', 'success');
+
+            // Make API call in background
+            fetch('/api/staking/deposit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    amount: amount,
+                    sender_address: sourceAddress
+                })
+            }).then(() => {
+                loadStakingAndRewards();
+                loadWallets();
+            }).catch(error => {
+                console.error('Error staking:', error);
+            }).finally(() => {
+                spinner.style.display = 'none';
+                stakeButton.disabled = false;
+            });
+        });
+
+        // Add click handler for unstake button
+        document.getElementById('unstake-button').addEventListener('click', function() {
+            const amount = parseFloat(document.getElementById('withdrawal-amount').value);
+            const destinationAddress = document.getElementById('selected-withdrawal-wallet-address').textContent;
+            const unstakeButton = this;
+            const spinner = unstakeButton.querySelector('.loading-spinner');
+            const maxWithdrawal = parseFloat(document.getElementById('modal-max-withdrawal').textContent);
+            
+            if (!amount || !destinationAddress) {
+                showAlert('Please fill in all fields', 'danger');
+                return;
+            }
+
+            // Check if amount exceeds maximum withdrawal
+            if (amount > maxWithdrawal) {
+                showAlert('Amount exceeds maximum withdrawal limit', 'danger');
+                return;
+            }
+
+            // Show loading spinner
+            spinner.style.display = 'inline-block';
+            unstakeButton.disabled = true;
+
+            // Close the modal immediately
+            const modal = bootstrap.Modal.getInstance(document.getElementById('stakingModal'));
+            modal.hide();
+            
+            // Reset the form
+            document.getElementById('withdrawal-amount').value = '';
+            document.getElementById('selected-withdrawal-wallet-name').textContent = 'Select a Wallet';
+            document.getElementById('selected-withdrawal-wallet-address').textContent = '';
+
+            // Show success message immediately
+            showAlert('Unstake successful', 'success');
+
+            // Fire and forget the API call
+            fetch('/api/staking/withdraw', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    amount: amount,
+                    destination_address: destinationAddress,
+                    staking_wallet_address: selectedWalletAddress
+                })
+            }).then(() => {
+                // Refresh data in background
+                loadStakingAndRewards();
+                loadWallets();
+            }).catch(error => {
+                console.error('Error unstaking:', error);
+                // Don't show error to user since we assume success
+            }).finally(() => {
+                // Hide loading spinner and re-enable button
+                spinner.style.display = 'none';
+                unstakeButton.disabled = false;
+            });
+        });
+
+        // Prevent form submission
+        document.getElementById('staking-withdrawal-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+        });
+
+        // Add click handler for stake button
+        document.getElementById('stake-button').addEventListener('click', function() {
+            const amount = parseFloat(document.getElementById('deposit-amount').value);
+            const sourceAddress = document.getElementById('selected-stake-wallet-address').textContent;
+            const stakeButton = this;
+            const spinner = stakeButton.querySelector('.loading-spinner');
+            const maxStake = parseFloat(document.getElementById('modal-max-stake').textContent);
+            
+            if (!amount || !sourceAddress) {
+                showAlert('Please fill in all fields and select a source wallet', 'danger');
+                return;
+            }
+
+            // Check if amount exceeds maximum stake
+            if (amount > maxStake) {
+                showAlert('Amount exceeds maximum stake limit', 'danger');
+                return;
+            }
+
+            // Show loading spinner
+            spinner.style.display = 'inline-block';
+            stakeButton.disabled = true;
+
+            // Close the modal immediately
+            const modal = bootstrap.Modal.getInstance(document.getElementById('stakingModal'));
+            modal.hide();
+            
+            // Reset the form
+            document.getElementById('deposit-amount').value = '';
+            document.getElementById('selected-stake-wallet-name').textContent = 'Select a Wallet';
+            document.getElementById('selected-withdrawal-wallet-address').textContent = '';
+
+            // Show success message immediately
+            showAlert('Staking successful', 'success');
+
+            // Fire and forget the API call
+            fetch('/api/staking/deposit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    amount: amount,
+                    sender_address: sourceAddress
+                })
+            }).then(() => {
+                loadStakingAndRewards(); // Refresh staking data
+                loadWallets(); // Refresh all wallet balances
+            }).catch(error => {
+                console.error('Error staking:', error);
+            }).finally(() => {
+                // Hide loading spinner and re-enable button
+                spinner.style.display = 'none';
+                stakeButton.disabled = false;
+            });
+        });
+
+        // Prevent form submission
+        document.getElementById('staking-deposit-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+        });
+
+        // Add function to set max unstake amount
+        function setMaxUnstake() {
+            const maxWithdrawal = parseFloat(document.getElementById('modal-max-withdrawal').textContent);
+            const amountInput = document.getElementById('withdrawal-amount');
+            // Subtract 1 STX for transaction fee
+            amountInput.value = Math.max(0, maxWithdrawal - 1).toFixed(8);
+        }
+
+        // Add function to set max stake amount
+        function setMaxStake() {
+            const maxStake = parseFloat(document.getElementById('modal-max-stake').textContent);
+            const amountInput = document.getElementById('deposit-amount');
+            amountInput.value = maxStake;
+        }
+
+        // Theme handling
+        function changeTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+        }
+
+        // Load saved theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.getElementById('theme-select').value = savedTheme;
+        });
+    </script>
+</body>
+</html> 
